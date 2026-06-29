@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SITA Border Management · Guía PRO para Product Trainer LAC</title>
+<style>
+  /* ── DESIGN TOKENS ── */
+  :root {
+    --ink: #0D1117;
+    --paper: #F7F8FA;
+    --accent: #005BBB;
+    --accent2: #00B2A9;
+    --gold: #F5A623;
+    --danger: #D93025;
+    --success: #1E8449;
+    --muted: #6B7280;
+    --border: #DDE3EC;
+    --card: #FFFFFF;
+    --navy: #0A1628;
+    --mono: 'Courier New', monospace;
+    --sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+
+  /* ── NAV LATERAL ── */
+  .sidebar {
+    position: fixed; top: 0; left: 0;
+    width: 230px; height: 100vh;
+    background: var(--navy);
+    overflow-y: auto; z-index: 100;
+    padding: 0 0 40px;
+  }
+  .sidebar-logo {
+    padding: 20px 20px 16px;
+    font-size: 20px; font-weight: 900;
+    color: #fff; letter-spacing: 1px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .sidebar-logo span { color: var(--accent2); }
+  .sidebar-logo small { display: block; font-size: 11px; font-weight: 400; color: #8B95A8; margin-top: 2px; letter-spacing: 0; }
+  .sidebar nav a {
+    display: block; padding: 10px 20px;
+    color: #C5CEE0; text-decoration: none;
+    font-size: 13px; font-weight: 500;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+  }
+  .sidebar nav a:hover, .sidebar nav a.active {
+    color: #fff; background: rgba(255,255,255,0.06);
+    border-left-color: var(--accent2);
+  }
+  .sidebar nav .nav-section {
+    font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: #4B5568;
+    padding: 16px 20px 6px;
+  }
+  .progress-bar {
+    margin: 16px 20px 0;
+    background: rgba(255,255,255,0.1); border-radius: 4px; height: 4px;
+  }
+  .progress-fill {
+    height: 4px; border-radius: 4px;
+    background: var(--accent2); width: 0%;
+    transition: width 0.4s ease;
+  }
+  .progress-label { font-size: 11px; color: #8B95A8; padding: 6px 20px 0; }
+
+  /* ── MAIN ── */
+  .main { margin-left: 230px; padding: 0; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #0F2D5E 60%, #0A3D62 100%);
+    padding: 60px 60px 50px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,178,169,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,178,169,0.15); border: 1px solid rgba(0,178,169,0.4);
+    color: var(--accent2); font-size: 12px; font-weight: 700;
+    padding: 5px 12px; border-radius: 999px; letter-spacing: 0.5px;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: 38px; font-weight: 900; color: #fff;
+    line-height: 1.15; margin-bottom: 14px; max-width: 620px;
+  }
+  .hero h1 em { color: var(--accent2); font-style: normal; }
+  .hero p.lead { font-size: 17px; color: #A8B8D8; max-width: 580px; margin-bottom: 28px; }
+  .hero-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+  .hero-stat .num { font-size: 28px; font-weight: 800; color: var(--accent2); }
+  .hero-stat .lbl { font-size: 12px; color: #8B95A8; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* ── SECCIONES ── */
+  .section { padding: 52px 60px; border-bottom: 1px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--accent2);
+    margin-bottom: 8px;
+  }
+  .section h2 {
+    font-size: 28px; font-weight: 800; color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .section .section-intro {
+    font-size: 16px; color: var(--muted); margin-bottom: 32px; max-width: 700px;
+  }
+
+  /* ── CARDS ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px;
+  }
+  .card.accent { border-left: 4px solid var(--accent2); }
+  .card.gold-accent { border-left: 4px solid var(--gold); }
+  .card.danger-accent { border-left: 4px solid var(--danger); }
+  .card h3 { font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+  .card h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .card p { font-size: 14px; color: var(--muted); }
+  .card .tag {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+    background: rgba(0,91,187,0.1); color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .card .tag.teal { background: rgba(0,178,169,0.1); color: var(--accent2); }
+  .card .tag.gold { background: rgba(245,166,35,0.12); color: #B7791F; }
+
+  /* ── PRODUCTO CARD ── */
+  .product-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 26px; position: relative; overflow: hidden;
+  }
+  .product-card::after {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 5px; height: 100%;
+    background: var(--accent2);
+    border-radius: 0 16px 16px 0;
+  }
+  .product-card .product-name {
+    font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 4px;
+  }
+  .product-card .product-en {
+    font-size: 12px; color: var(--muted); margin-bottom: 12px; font-style: italic;
+  }
+  .product-card .what {
+    font-size: 14px; color: var(--ink); margin-bottom: 12px;
+    padding: 10px 14px; background: #F0F6FF;
+    border-radius: 8px; border-left: 3px solid var(--accent);
+  }
+  .product-card .analogy {
+    font-size: 13px; color: #B7791F;
+    padding: 8px 12px; background: #FFFBEB;
+    border-radius: 8px; margin-bottom: 12px;
+  }
+  .product-card .kpi {
+    display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px;
+  }
+  .product-card .kpi span {
+    font-size: 12px; font-weight: 700; color: var(--accent2);
+    background: rgba(0,178,169,0.08); padding: 4px 10px; border-radius: 6px;
+  }
+
+  /* ── GLOSARIO ── */
+  .glossary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .glossary-item {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px;
+  }
+  .glossary-item .term {
+    font-size: 14px; font-weight: 800; color: var(--navy);
+    font-family: var(--mono); letter-spacing: 0.5px;
+  }
+  .glossary-item .term-en { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .glossary-item .def { font-size: 13px; color: var(--ink); }
+  .glossary-item .example {
+    font-size: 12px; color: var(--muted); margin-top: 6px;
+    padding-top: 6px; border-top: 1px dashed var(--border);
+  }
+
+  /* ── QUIZ ── */
+  .quiz-container { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .quiz-header {
+    background: var(--navy); padding: 20px 26px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .quiz-header h3 { color: #fff; font-size: 17px; font-weight: 800; }
+  .quiz-score {
+    background: var(--accent2); color: #fff; font-size: 13px; font-weight: 700;
+    padding: 4px 14px; border-radius: 999px;
+  }
+  .quiz-body { padding: 26px; }
+  .quiz-progress {
+    height: 4px; background: #EEF2F7; border-radius: 4px; margin-bottom: 24px;
+  }
+  .quiz-progress-fill { height: 4px; background: var(--accent2); border-radius: 4px; transition: width 0.3s; }
+  .quiz-q { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 16px; }
+  .quiz-q .q-num { font-size: 12px; color: var(--accent2); font-weight: 800; letter-spacing: 1px; display: block; margin-bottom: 6px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-option {
+    padding: 13px 18px; border-radius: 10px; cursor: pointer;
+    font-size: 14px; border: 2px solid var(--border); background: #fff;
+    text-align: left; font-family: var(--sans); color: var(--ink);
+    transition: all 0.15s; display: block; width: 100%;
+  }
+  .quiz-option:hover:not(:disabled) { border-color: var(--accent2); background: #F0FFFE; }
+  .quiz-option.correct { border-color: var(--success); background: #ECFDF5; color: var(--success); font-weight: 700; }
+  .quiz-option.wrong { border-color: var(--danger); background: #FEF2F2; color: var(--danger); font-weight: 700; }
+  .quiz-feedback {
+    margin-top: 16px; padding: 14px 16px; border-radius: 10px;
+    font-size: 14px; display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: #ECFDF5; color: var(--success); border: 1px solid #A7F3D0; }
+  .quiz-feedback.fail { background: #FEF2F2; color: var(--danger); border: 1px solid #FECACA; }
+  .quiz-next {
+    margin-top: 18px; padding: 11px 24px;
+    background: var(--accent); color: #fff; font-size: 14px; font-weight: 700;
+    border: none; border-radius: 10px; cursor: pointer;
+    display: none; font-family: var(--sans);
+  }
+  .quiz-next.show { display: inline-block; }
+  .quiz-next:hover { opacity: 0.9; }
+  .quiz-result { padding: 30px; text-align: center; display: none; }
+  .quiz-result.show { display: block; }
+  .quiz-result .big-score { font-size: 52px; font-weight: 900; color: var(--accent2); }
+  .quiz-result p { font-size: 16px; color: var(--muted); margin-top: 8px; }
+  .quiz-restart {
+    margin-top: 20px; padding: 12px 28px;
+    background: var(--navy); color: #fff; border: none; border-radius: 10px;
+    font-size: 14px; font-weight: 700; cursor: pointer; font-family: var(--sans);
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 8px; top: 0; bottom: 0;
+    width: 2px; background: var(--border);
+  }
+  .timeline-item { position: relative; margin-bottom: 24px; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -26px; top: 4px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent2); border: 2px solid #fff;
+    box-shadow: 0 0 0 2px var(--accent2);
+  }
+  .timeline-item .tl-title { font-size: 15px; font-weight: 700; color: var(--navy); }
+  .timeline-item .tl-sub { font-size: 13px; color: var(--muted); }
+
+  /* ── LAC CONTEXT ── */
+  .lac-map {
+    background: linear-gradient(135deg, #0A1628 0%, #0F2D5E 100%);
+    border-radius: 16px; padding: 32px; margin-bottom: 24px;
+  }
+  .lac-map h3 { color: #fff; font-size: 20px; font-weight: 800; margin-bottom: 20px; }
+  .lac-countries {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  }
+  .lac-country {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .lac-country .cc-flag { font-size: 22px; margin-bottom: 4px; }
+  .lac-country .cc-name { font-size: 13px; font-weight: 700; color: #fff; }
+  .lac-country .cc-detail { font-size: 11px; color: #8B95A8; }
+
+  /* ── CHALLENGE BOX ── */
+  .challenge-box {
+    background: linear-gradient(135deg, #1A0533 0%, #2D0945 100%);
+    border: 1px solid rgba(167,139,250,0.3);
+    border-radius: 16px; padding: 28px;
+  }
+  .challenge-box h3 { color: #E9D5FF; font-size: 17px; font-weight: 800; margin-bottom: 16px; }
+  .challenge-q {
+    background: rgba(255,255,255,0.06); border-radius: 10px;
+    padding: 14px 18px; margin-bottom: 10px;
+    font-size: 14px; color: #DDD6FE;
+    border-left: 3px solid #7C3AED;
+  }
+
+  /* ── TIPS ── */
+  .tip {
+    background: #FFFBEB; border: 1px solid #FDE68A;
+    border-radius: 10px; padding: 14px 18px;
+    font-size: 14px; color: #78350F;
+    margin: 16px 0;
+  }
+  .tip strong { color: #92400E; }
+  .warning {
+    background: #FEF2F2; border: 1px solid #FECACA;
+    border-radius: 10px; padding: 14px 18px;
+    font-size: 14px; color: #7F1D1D; margin: 16px 0;
+  }
+
+  /* ── TABLA ── */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { background: var(--navy); color: #fff; padding: 11px 14px; text-align: left; font-size: 12px; letter-spacing: 0.5px; }
+  td { padding: 11px 14px; border-bottom: 1px solid var(--border); color: var(--ink); vertical-align: top; }
+  tr:hover td { background: #F8FAFC; }
+
+  /* ── TOGGLE ── */
+  .accordion-item { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+  .accordion-header {
+    width: 100%; text-align: left; padding: 16px 20px;
+    background: var(--card); border: none; cursor: pointer;
+    font-family: var(--sans); font-size: 15px; font-weight: 700;
+    color: var(--navy); display: flex; justify-content: space-between; align-items: center;
+  }
+  .accordion-header:hover { background: #F8FAFC; }
+  .accordion-header .arrow { transition: transform 0.2s; font-size: 18px; color: var(--accent2); }
+  .accordion-header.open .arrow { transform: rotate(180deg); }
+  .accordion-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+  .accordion-body.open { max-height: 1200px; padding: 16px 20px; }
+
+  /* ── FLASH CARDS ── */
+  .flashcard-wrapper { perspective: 1000px; }
+  .flashcard {
+    width: 100%; min-height: 160px;
+    position: relative; cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .flashcard-front, .flashcard-back {
+    position: absolute; width: 100%; min-height: 160px;
+    backface-visibility: hidden;
+    border-radius: 14px; padding: 26px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .flashcard-front {
+    background: linear-gradient(135deg, var(--navy) 0%, #0F2D5E 100%);
+    color: #fff;
+  }
+  .flashcard-back {
+    background: linear-gradient(135deg, #006B63 0%, var(--accent2) 100%);
+    color: #fff; transform: rotateY(180deg);
+  }
+  .flashcard .fc-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.6; margin-bottom: 10px; }
+  .flashcard .fc-text { font-size: 18px; font-weight: 700; }
+  .fc-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+  .fc-btn {
+    padding: 8px 20px; border: 2px solid var(--border); background: var(--card);
+    border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 700;
+    color: var(--navy); font-family: var(--sans);
+  }
+  .fc-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+  .fc-counter { font-size: 13px; color: var(--muted); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .section { padding: 36px 24px; }
+    .hero { padding: 40px 24px; }
+    .grid-2, .grid-3, .lac-countries, .glossary-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    SITA<span>·LAC</span>
+    <small>Product Trainer Guide</small>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0% completado</div>
+  <nav>
+    <div class="nav-section">Inicio</div>
+    <a href="#hero">🏠 Bienvenida</a>
+    <a href="#sita">🌐 ¿Qué es SITA?</a>
+
+    <div class="nav-section">Border Management</div>
+    <a href="#productos">📦 Los 6 productos clave</a>
+    <a href="#flujo">🔄 Flujo del pasajero</a>
+    <a href="#iapi">📡 iAPI / APP / PNR</a>
+
+    <div class="nav-section">Contexto LAC</div>
+    <a href="#lac">🌎 Mercado LAC</a>
+    <a href="#aeropuertos">✈️ Aeropuertos & Airlines</a>
+    <a href="#regulatorio">⚖️ Marco regulatorio</a>
+
+    <div class="nav-section">Herramientas</div>
+    <a href="#glosario">📖 Glosario bilingüe</a>
+    <a href="#flashcards">🃏 Flash Cards</a>
+    <a href="#quiz">🎯 Quiz Challenge</a>
+
+    <div class="nav-section">Tu rol</div>
+    <a href="#trainer">🧑‍🏫 Ser Product Trainer</a>
+    <a href="#retos">💡 Retos & Tips</a>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-badge">🎯 Product Trainer · Border Management · LAC</div>
+  <h1>Tu guía PRO para entrar<br>a <em>SITA</em> con todo</h1>
+  <p class="lead">Arrancas el miércoles. Esta guía te da el contexto, los productos, el vocabulario, los quiz y el conocimiento de industria que necesitas para llegar preparado como un profesional de frontera digital.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">75+</div><div class="lbl">Gobiernos clientes</div></div>
+    <div class="hero-stat"><div class="num">800M</div><div class="lbl">Mensajes APP/año</div></div>
+    <div class="hero-stat"><div class="num">700+</div><div class="lbl">Aerolíneas conectadas</div></div>
+    <div class="hero-stat"><div class="num">95%</div><div class="lbl">Destinos internacionales</div></div>
+  </div>
+</section>
+
+<!-- ¿QUÉ ES SITA? -->
+<section class="section" id="sita">
+  <div class="section-eyebrow">La empresa</div>
+  <h2>¿Qué es SITA y por qué importa?</h2>
+  <p class="section-intro">Antes de hablar de productos, necesitas entender el contexto de la empresa donde vas a trabajar.</p>
+
+  <div class="grid-2">
+    <div class="card accent">
+      <div class="tag">Fundada en 1949</div>
+      <h3>La espina dorsal tecnológica de la aviación mundial</h3>
+      <p>SITA (Société Internationale de Télécommunications Aéronautiques) es la empresa de IT y telecomunicaciones más importante del sector de la aviación. No es una aerolínea, no es un aeropuerto — es la tecnología que los conecta a todos. Piénsala como el "internet" de la industria aérea.</p>
+    </div>
+    <div class="card accent">
+      <div class="tag teal">Modelo único</div>
+      <h3>Cooperativa owned by the airlines</h3>
+      <p>SITA es una empresa cooperativa: sus dueños son las aerolíneas y aeropuertos que usan sus servicios. Esto significa que trabaja para el bien de toda la industria, no solo para maximizar ganancias. Eso hace que su posición en el mercado sea única y casi imposible de reemplazar.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:20px">
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        🏢 Estructura de SITA: industrias que atiende <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <div class="grid-3" style="margin-top:8px">
+          <div class="card"><div class="tag">Airlines ✈️</div><h4>Aerolíneas</h4><p>Check-in, gestión de pasajeros, equipaje, in-flight, data analytics.</p></div>
+          <div class="card"><div class="tag">Airports 🏛️</div><h4>Aeropuertos</h4><p>Operaciones, passenger flow, self-service kiosks, FIDS/BIDS.</p></div>
+          <div class="card"><div class="tag gold">Governments 🏛️</div><h4>Gobiernos (TU ÁREA)</h4><p>Control fronterizo, verificación de identidad, migración digital, seguridad.</p></div>
+          <div class="card"><div class="tag">Ground Handlers</div><h4>Handlers</h4><p>Empresas que operan en tierra: rampa, carga, servicios a aeronaves.</p></div>
+          <div class="card"><div class="tag">ANSPs</div><h4>Navegación Aérea</h4><p>Control de tráfico aéreo, comunicaciones ATC.</p></div>
+          <div class="card"><div class="tag teal">Travel & Transport</div><h4>Viajes</h4><p>Agencias, GDS, conectividad de datos de viajeros.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        📊 SITA en números: por qué es la referencia global <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <table>
+          <tr><th>Indicador</th><th>Número</th><th>Qué significa</th></tr>
+          <tr><td>Destinos internacionales cubiertos</td><td><strong>95%</strong></td><td>Prácticamente en todos los aeropuertos internacionales del mundo</td></tr>
+          <tr><td>Clientes (aerolíneas + aeropuertos)</td><td><strong>2,500+</strong></td><td>El ecosistema más grande de la industria</td></tr>
+          <tr><td>Aeropuertos con presencia</td><td><strong>1,000+</strong></td><td>En 200+ países y territorios</td></tr>
+          <tr><td>Años en operación</td><td><strong>75+</strong></td><td>Desde 1949, más vieja que muchos países LAC</td></tr>
+          <tr><td>Mensajes APP procesados / año</td><td><strong>800 millones</strong></td><td>En tu área específica de Border Management</td></tr>
+          <tr><td>Aerolíneas en red APP</td><td><strong>700+</strong></td><td>79% de todos los sistemas iAPI del mundo</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip" style="margin-top:20px">
+    <strong>💡 Tip de onboarding:</strong> Cuando alguien te pregunte qué hace SITA, di esto: <em>"SITA es la empresa de tecnología que conecta aerolíneas, aeropuertos y gobiernos en todo el mundo. En border management, somos los que permiten a los países saber quién va a llegar antes de que suba al avión."</em>
+  </div>
+</section>
+
+<!-- PRODUCTOS BORDER MANAGEMENT -->
+<section class="section" id="productos">
+  <div class="section-eyebrow">Tu portafolio</div>
+  <h2>Los 6 productos clave de Border Management</h2>
+  <p class="section-intro">SITA organiza sus soluciones de frontera en 4 dominios: Border Intelligence, Trusted Identity, Border Flow y Border Advisory Services. Aquí están los productos que vas a necesitar conocer como Product Trainer.</p>
+
+  <!-- PRODUCTO 1 -->
+  <div class="product-card" style="margin-bottom:18px">
+    <div class="product-name">1. SITA Advanced Passenger Processing (APP)</div>
+    <div class="product-en">En inglés: Advance Passenger Processing · También: iAPI</div>
+    <div class="what">
+      <strong>¿Qué hace?</strong> Verifica en tiempo real si un pasajero puede abordar un vuelo ANTES de que suba al avión. En segundos, consulta listas de vigilancia, visas, documentos y reglas de entrada del país destino.
+    </div>
+    <div class="analogy">🍔 <strong>Analogía:</strong> Es como el revisor de una discoteca que tiene acceso instantáneo a la base de datos de personas con restricción de entrada — pero para fronteras internacionales. Si tu nombre aparece en una lista de alerta, recibes un "No Board" antes de llegar al aeropuerto destino.</div>
+    <p style="font-size:14px; color:#374151; margin-bottom:10px"><strong>Cómo funciona:</strong> La aerolínea envía datos del pasajero (nombre, pasaporte, vuelo) al sistema APP. El sistema consulta la base de datos del gobierno del país destino y responde en menos de 3 segundos con: <span style="color:green; font-weight:700">BOARD</span> o <span style="color:red; font-weight:700">NO BOARD</span>.</p>
+    <div class="kpi">
+      <span>800M mensajes/año</span>
+      <span>700+ aerolíneas</span>
+      <span>79% del mercado iAPI global</span>
+      <span>&lt;3 segundos por respuesta</span>
+      <span>75+ gobiernos clientes</span>
+    </div>
+  </div>
+
+  <!-- PRODUCTO 2 -->
+  <div class="product-card" style="margin-bottom:18px">
+    <div class="product-name">2. SITA API PNR Gateway</div>
+    <div class="product-en">En inglés: API/PNR Gateway · Advanced Passenger Information / Passenger Name Record</div>
+    <div class="what">
+      <strong>¿Qué hace?</strong> Es el "canal" por donde viajan los datos de los pasajeros desde las aerolíneas hacia los gobiernos. Transmite dos tipos de datos: API (datos del documento de viaje) y PNR (datos de la reserva: vuelo, asiento, equipaje, contacto).
+    </div>
+    <div class="analogy">📬 <strong>Analogía:</strong> Si APP es el revisor de la discoteca, el API PNR Gateway es el sistema de comunicación por radio que le manda la información a ese revisor desde la aerolínea. Sin el Gateway, el revisor no recibe nada.</div>
+    <p style="font-size:14px; color:#374151; margin-bottom:10px"><strong>Por qué importa en LAC:</strong> Muchos países de Latinoamérica están adoptando requerimientos de transmisión de API/PNR para cumplir estándares ICAO y OACI. SITA conecta las aerolíneas con los sistemas migratorios de cada país.</p>
+    <div class="kpi">
+      <span>Cumple ICAO Annex 9</span>
+      <span>Integra con DCS</span>
+      <span>Cloud o on-premises</span>
+    </div>
+  </div>
+
+  <!-- PRODUCTO 3 -->
+  <div class="product-card" style="margin-bottom:18px">
+    <div class="product-name">3. SITA Intelligence and Targeting</div>
+    <div class="product-en">En inglés: Intelligence and Targeting (I&T)</div>
+    <div class="what">
+      <strong>¿Qué hace?</strong> Va más allá de verificar documentos — analiza patrones de viaje, comportamiento, y correlaciona datos de múltiples fuentes para identificar riesgos antes de que lleguen a la frontera. Es la solución de "inteligencia" más avanzada de SITA.
+    </div>
+    <div class="analogy">🔍 <strong>Analogía:</strong> Si APP es el seguridad de la puerta, I&T es el detective que analiza meses de comportamiento: "esta persona viaja cada 3 semanas en rutas inusuales, compra pasajes en efectivo y siempre sale en el último momento." Eso genera una alerta de alto riesgo.</div>
+    <div class="kpi">
+      <span>Risk profiling avanzado</span>
+      <span>Análisis de PNR histórico</span>
+      <span>Watchlist screening</span>
+      <span>Toda la jornada del viajero</span>
+    </div>
+  </div>
+
+  <!-- PRODUCTO 4 -->
+  <div class="product-card" style="margin-bottom:18px">
+    <div class="product-name">4. SITA Travel Authorization (eVisa + ETA)</div>
+    <div class="product-en">En inglés: Travel Authorization · Electronic Visa · Electronic Travel Authorization</div>
+    <div class="what">
+      <strong>¿Qué hace?</strong> Digitaliza completamente el proceso de solicitud y emisión de visas y autorizaciones de viaje. Reemplaza filas en embajadas, formularios en papel y revisiones manuales por un proceso 100% online y móvil.
+    </div>
+    <div class="analogy">📱 <strong>Analogía:</strong> Es como el ESTA de EEUU (Electronic System for Travel Authorization) pero que SITA implementa para cualquier gobierno del mundo. En vez de ir a la embajada, el viajero solicita online, hace una selfie, el sistema verifica su pasaporte biométrico, y en menos de 12 horas tiene su autorización.</div>
+    <p style="font-size:14px; color:#374151; margin-bottom:10px"><strong>Módulos:</strong></p>
+    <p style="font-size:13px; color:#374151; margin-bottom:10px">🔹 <strong>eVisa:</strong> Para viajeros que sí necesitan visa — reemplaza el proceso en la embajada.<br>🔹 <strong>ETA (Electronic Travel Authorization):</strong> Para viajeros exentos de visa — valida que cumplan los requisitos antes de viajar.</p>
+    <div class="kpi">
+      <span>5M autorizaciones/año</span>
+      <span>99% en menos de 12h</span>
+      <span>Verificación NFC + biometría</span>
+      <span>ICAO compliant</span>
+    </div>
+  </div>
+
+  <!-- PRODUCTO 5 -->
+  <div class="product-card" style="margin-bottom:18px">
+    <div class="product-name">5. SITA ABC Gates and Kiosks</div>
+    <div class="product-en">En inglés: Automated Border Control Gates and Kiosks</div>
+    <div class="what">
+      <strong>¿Qué hace?</strong> Son las puertas automáticas de control migratorio que ves en los aeropuertos modernos — donde pones tu pasaporte, la cámara te escanea la cara y la puerta se abre sin necesidad de un oficial humano. SITA diseña, despliega y opera estos sistemas.
+    </div>
+    <div class="analogy">🚪 <strong>Analogía:</strong> Es el torniquete inteligente del metro, pero para pasar fronteras internacionales. Lee el chip de tu pasaporte electrónico, compara tu cara con la foto del chip, verifica que ya tienes la autorización de entrada, y abre la puerta en 15 segundos. El oficial humano solo interviene si hay una alerta.</div>
+    <div class="kpi">
+      <span>Aire, mar y tierra</span>
+      <span>Lectura de chip NFC</span>
+      <span>Reconocimiento facial</span>
+      <span>Integra con I&T y APP</span>
+    </div>
+  </div>
+
+  <!-- PRODUCTO 6 -->
+  <div class="product-card" style="margin-bottom:18px">
+    <div class="product-name">6. Border Transformation & Advisory Services</div>
+    <div class="product-en">En inglés: Border Transformation & Advisory Services</div>
+    <div class="what">
+      <strong>¿Qué hace?</strong> No es software — es consultoría. SITA ayuda a los gobiernos a planear y ejecutar transformaciones completas de sus sistemas fronterizos: desde diagnóstico hasta implementación, formación de oficiales y gestión del cambio.
+    </div>
+    <div class="analogy">🏛️ <strong>Analogía:</strong> Es como contratar un arquitecto antes de construir una casa. Antes de instalar eGates o el sistema APP, el gobierno necesita saber qué necesita, cómo integrarlo con sus sistemas actuales, y cómo capacitar a sus oficiales. Advisory Services hace exactamente eso.</div>
+    <div class="kpi">
+      <span>Strategy to operations</span>
+      <span>Change management</span>
+      <span>Intelligence-led capability</span>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>🎯 Como Product Trainer LAC:</strong> Tu trabajo es asegurarte de que los clientes (aerolíneas, aeropuertos, gobiernos) entiendan CÓMO usar estos productos correctamente. No eres sales, eres el experto que hace que la tecnología funcione de verdad en el campo.
+  </div>
+</section>
+
+<!-- FLUJO DEL PASAJERO -->
+<section class="section" id="flujo">
+  <div class="section-eyebrow">El big picture</div>
+  <h2>El viaje de un pasajero: dónde entra SITA</h2>
+  <p class="section-intro">Entender este flujo es fundamental. Los productos de SITA no son islas — son parte de un sistema continuo que acompaña al viajero desde que decide viajar hasta que pasa la frontera.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="tl-title">1. Pre-viaje: Solicitud de visa o ETA</div>
+      <div class="tl-sub">El viajero aplica online. <strong>SITA Travel Authorization (eVisa / ETA)</strong> procesa la solicitud, verifica biometría y emite la autorización. Tiempo: horas antes de viajar.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-title">2. Compra del pasaje / Reserva</div>
+      <div class="tl-sub">El pasajero reserva. El sistema PNR de la aerolínea registra todos sus datos: nombre, pasaporte, vuelo, asiento, equipaje, método de pago. Estos datos son críticos para el paso siguiente.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-title">3. Check-in en origen</div>
+      <div class="tl-sub">La aerolínea transmite datos API/PNR al gobierno del país destino vía <strong>SITA API PNR Gateway</strong>. El sistema <strong>SITA APP</strong> procesa la solicitud en &lt;3 segundos. Respuesta: BOARD o NO BOARD.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-title">4. Abordaje</div>
+      <div class="tl-sub">El pasajero con estatus BOARD puede abordar. Quien tiene NO BOARD es retenido. La aerolínea evita cargos por transportar pasajeros inadmisibles (hasta USD 30,000 por persona en algunos países).</div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-title">5. En vuelo</div>
+      <div class="tl-sub">El sistema <strong>SITA I&T</strong> puede seguir analizando el perfil de riesgo del pasajero usando datos históricos de PNR y otras fuentes de inteligencia.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-title">6. Llegada a la frontera</div>
+      <div class="tl-sub">El pasajero llega a las <strong>SITA ABC Gates</strong>. Pone su pasaporte, la cámara lee el chip NFC y verifica su rostro contra la foto biométrica. Si todo está bien: acceso en 15 segundos. Si hay alerta: desvío a oficial humano.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-title">7. Post-frontera</div>
+      <div class="tl-sub">Los datos de la jornada alimentan los sistemas de inteligencia para mejorar futuros perfiles de riesgo y reportes para el gobierno.</div>
+    </div>
+  </div>
+
+  <div class="warning" style="margin-top:24px">
+    <strong>⚠️ Concepto clave:</strong> La frontera digital de SITA empieza en el check-in, no en la llegada. Esto se llama "exportar la frontera" (exporting the border) — el país de destino ya sabe quién llega antes de que el avión despegue.
+  </div>
+</section>
+
+<!-- iAPI / PNR -->
+<section class="section" id="iapi">
+  <div class="section-eyebrow">Conceptos técnicos esenciales</div>
+  <h2>iAPI, API, PNR: qué son y cómo se diferencian</h2>
+  <p class="section-intro">Estos tres términos son los más usados en tu área. Si no los tienes claros, es difícil explicar cualquier producto de Border Management.</p>
+
+  <div class="grid-3">
+    <div class="card accent">
+      <div class="tag">API</div>
+      <h3>Advanced Passenger Information</h3>
+      <p><strong>Qué es:</strong> Datos del documento de viaje del pasajero. Nombre, número de pasaporte, nacionalidad, fecha de nacimiento, fecha de vencimiento.</p>
+      <p style="margin-top:8px"><strong>Cuándo se transmite:</strong> En el check-in o al escanear el pasaporte.</p>
+      <p style="margin-top:8px; font-size:12px; color:var(--muted)"><em>Analogía: La cédula de identidad del viajero.</em></p>
+    </div>
+    <div class="card gold-accent">
+      <div class="tag gold">PNR</div>
+      <h3>Passenger Name Record</h3>
+      <p><strong>Qué es:</strong> Datos de la reserva. Incluye itinerario completo, asiento, equipaje, método de pago, número de contacto, agencia de viajes, historial de vuelos.</p>
+      <p style="margin-top:8px"><strong>Cuándo se transmite:</strong> Hasta 72 horas antes del vuelo según regulación del país.</p>
+      <p style="margin-top:8px; font-size:12px; color:var(--muted)"><em>Analogía: Todo el historial de la reserva del pasajero.</em></p>
+    </div>
+    <div class="card danger-accent">
+      <div class="tag" style="background:rgba(217,48,37,0.1); color:var(--danger)">iAPI</div>
+      <h3>Interactive API</h3>
+      <p><strong>Qué es:</strong> La versión en tiempo real del API. La aerolínea transmite datos y el gobierno responde instantáneamente con una instrucción: Board o No Board.</p>
+      <p style="margin-top:8px"><strong>Cuándo ocurre:</strong> En tiempo real durante el check-in, en segundos.</p>
+      <p style="margin-top:8px; font-size:12px; color:var(--muted)"><em>Analogía: API pero con respuesta inmediata. Es el "ping" que la aerolínea le hace al gobierno.</em></p>
+    </div>
+  </div>
+
+  <table style="margin-top:24px">
+    <tr><th>Concepto</th><th>Tipo de dato</th><th>Timing</th><th>Producto SITA</th><th>Mandatorio en LAC</th></tr>
+    <tr><td><strong>API</strong></td><td>Documento de identidad</td><td>Al check-in</td><td>APP Gateway</td><td>Varios países (CR, MX, CO)</td></tr>
+    <tr><td><strong>PNR</strong></td><td>Datos de reserva</td><td>48-72h antes</td><td>API PNR Gateway</td><td>En expansión (MX, BR, CO)</td></tr>
+    <tr><td><strong>iAPI</strong></td><td>Interactivo en tiempo real</td><td>Check-in en vivo</td><td>APP + Dynamic APP</td><td>Implementación creciente</td></tr>
+  </table>
+</section>
+
+<!-- CONTEXTO LAC -->
+<section class="section" id="lac">
+  <div class="section-eyebrow">Tu mercado</div>
+  <h2>Latinoamérica y el Caribe: el contexto que necesitas</h2>
+  <p class="section-intro">LAC es una región con particularidades únicas en border management. Entenderlas te da credibilidad con los clientes.</p>
+
+  <div class="lac-map">
+    <h3>🌎 Mercados clave en LAC para SITA Border Management</h3>
+    <div class="lac-countries">
+      <div class="lac-country">
+        <div class="cc-flag">🇲🇽</div>
+        <div class="cc-name">México</div>
+        <div class="cc-detail">Hub regional. PNR mandatorio. Aeropuerto de Santa Lucía (NAIM). Alto volumen USA-MX.</div>
+      </div>
+      <div class="lac-country">
+        <div class="cc-flag">🇧🇷</div>
+        <div class="cc-name">Brasil</div>
+        <div class="cc-detail">Mayor mercado LAC. Adopción API/PNR creciente. GRU y GIG son hubs principales.</div>
+      </div>
+      <div class="lac-country">
+        <div class="cc-flag">🇨🇴</div>
+        <div class="cc-name">Colombia</div>
+        <div class="cc-detail">Modernización fronteriza activa. Migración Colombia usa sistemas avanzados. BOG hub.</div>
+      </div>
+      <div class="lac-country">
+        <div class="cc-flag">🇵🇦</div>
+        <div class="cc-name">Panamá</div>
+        <div class="cc-detail">Hub estratégico de conexiones. Copa Airlines. PTY es el mayor hub de conexiones LAC.</div>
+      </div>
+      <div class="lac-country">
+        <div class="cc-flag">🇨🇷</div>
+        <div class="cc-name">Costa Rica</div>
+        <div class="cc-detail">API requerido. Alto tráfico turístico. SJO con modernización en curso.</div>
+      </div>
+      <div class="lac-country">
+        <div class="cc-flag">🇨🇱</div>
+        <div class="cc-name">Chile</div>
+        <div class="cc-detail">SCL hub Cono Sur. Alta adopción tecnológica. Biometría en expansión.</div>
+      </div>
+      <div class="lac-country">
+        <div class="cc-flag">🇵🇪</div>
+        <div class="cc-name">Perú</div>
+        <div class="cc-detail">Lima hub andino. Migraciones Perú modernizando sistemas. Crecimiento post-pandemia.</div>
+      </div>
+      <div class="lac-country">
+        <div class="cc-flag">🇩🇴</div>
+        <div class="cc-name">Rep. Dominicana</div>
+        <div class="cc-detail">Mayor destino turístico LAC. SDQ y PUJ con alto volumen de pasajeros internacionales.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card accent">
+      <h3>🚨 Retos únicos de LAC en frontera</h3>
+      <ul style="font-size:14px; color:var(--muted); padding-left:18px; line-height:2">
+        <li>Alta informalidad migratoria en algunos corredores</li>
+        <li>Infraestructura IT heterogénea entre países</li>
+        <li>Crisis humanitaria venezolana (flujos migratorios masivos)</li>
+        <li>Corredor de tráfico ilícito que usa rutas aéreas</li>
+        <li>Múltiples idiomas y sistemas legales</li>
+        <li>Brecha en adopción de pasaportes electrónicos (e-passports)</li>
+        <li>Conectividad limitada en algunos aeropuertos secundarios</li>
+      </ul>
+    </div>
+    <div class="card gold-accent">
+      <h3>📈 Oportunidades de mercado LAC</h3>
+      <ul style="font-size:14px; color:var(--muted); padding-left:18px; line-height:2">
+        <li>Expansión de requerimientos API/PNR en la región</li>
+        <li>Modernización de aeropuertos post-COVID</li>
+        <li>Crecimiento del turismo digital y sin fricción</li>
+        <li>Presión de OACI para adoptar estándares biométricos</li>
+        <li>Financiamiento del BID/BM para modernización fronteriza</li>
+        <li>Expansión de eGates en aeropuertos Tier 1 LAC</li>
+        <li>Integración MERCOSUR/ALBA en control fronterizo</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion-item" style="margin-top:20px">
+    <button class="accordion-header" onclick="toggleAccordion(this)">
+      ✈️ Aerolíneas clave en LAC que usan o deberían usar SITA APP <span class="arrow">▾</span>
+    </button>
+    <div class="accordion-body">
+      <table>
+        <tr><th>Aerolínea</th><th>País base</th><th>Hub principal</th><th>Relevancia Border</th></tr>
+        <tr><td><strong>LATAM Airlines</strong></td><td>Chile / Colombia</td><td>SCL, BOG, GRU</td><td>Mayor aerolínea LAC. Red extensa que requiere iAPI en múltiples rutas.</td></tr>
+        <tr><td><strong>Avianca</strong></td><td>Colombia</td><td>BOG</td><td>Hub en Bogotá con conexiones internacionales. Rutas USA demandan API completo.</td></tr>
+        <tr><td><strong>Copa Airlines</strong></td><td>Panamá</td><td>PTY</td><td>Hub de conexiones LAC. Modelo de tránsito masivo donde APP es crítico.</td></tr>
+        <tr><td><strong>Aeromexico</strong></td><td>México</td><td>MEX</td><td>Rutas USA-MX con alta presión regulatoria de CBP (US Customs).</td></tr>
+        <tr><td><strong>Gol / Azul</strong></td><td>Brasil</td><td>GRU, GIG</td><td>Domésticas pero con expansión internacional donde PNR es obligatorio.</td></tr>
+        <tr><td><strong>American / United / Delta</strong></td><td>USA</td><td>Varios LAC</td><td>Usan SITA APP para rutas USA-LAC. Clientes directos del gateway.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- AEROPUERTOS Y SECTOR -->
+<section class="section" id="aeropuertos">
+  <div class="section-eyebrow">Contexto de industria</div>
+  <h2>Cómo funciona un aeropuerto internacional: lo que necesitas saber</h2>
+  <p class="section-intro">Como Product Trainer en border management, vas a estar en aeropuertos y hablar con operadores. Esto es lo mínimo que debes dominar.</p>
+
+  <div class="grid-2">
+    <div>
+      <div class="accordion-item">
+        <button class="accordion-header" onclick="toggleAccordion(this)">
+          🛂 Tipos de área en un aeropuerto internacional <span class="arrow">▾</span>
+        </button>
+        <div class="accordion-body">
+          <ul style="font-size:14px; line-height:2.2; color:var(--ink)">
+            <li><strong>Landside (lado tierra):</strong> Área pública antes de check-in. Cualquiera puede entrar.</li>
+            <li><strong>Airside (lado aire):</strong> Área posterior al control de seguridad. Solo pasajeros con pase de abordar.</li>
+            <li><strong>International Terminal:</strong> Donde opera tu producto. Pasajeros internacionales + control migratorio.</li>
+            <li><strong>Primary Inspection Line (PIL):</strong> Primera línea de control migratorio. Donde están los ABC Gates.</li>
+            <li><strong>Secondary Inspection:</strong> Revisión más profunda para casos marcados por el sistema.</li>
+            <li><strong>Sterile corridor (corredor estéril):</strong> Zona de tránsito entre vuelos internacionales.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header" onclick="toggleAccordion(this)">
+          🏢 Actores que operan en un aeropuerto <span class="arrow">▾</span>
+        </button>
+        <div class="accordion-body">
+          <ul style="font-size:14px; line-height:2.2; color:var(--ink)">
+            <li><strong>Operador del aeropuerto (Airport Authority):</strong> Dueño/operador de la infraestructura. Ej: Aeropuertos y Servicios Auxiliares (ASA) en México.</li>
+            <li><strong>Aerolíneas:</strong> Usan el aeropuerto para operar vuelos. Pagan tasas al aeropuerto.</li>
+            <li><strong>Ground Handlers:</strong> Hacen la operación en tierra: check-in, rampa, carga. Ej: dnata, Swissport.</li>
+            <li><strong>Migración/Aduana:</strong> Autoridad gubernamental que controla quién entra y sale. Tu cliente principal en border.</li>
+            <li><strong>CBP (para rutas USA):</strong> US Customs and Border Protection — el que más presión ejerce sobre API/PNR.</li>
+            <li><strong>SITA:</strong> Provee tecnología a todos los actores anteriores simultáneamente.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="accordion-item">
+        <button class="accordion-header" onclick="toggleAccordion(this)">
+          📋 Conceptos operativos que oirás siempre <span class="arrow">▾</span>
+        </button>
+        <div class="accordion-body">
+          <ul style="font-size:14px; line-height:2.2; color:var(--ink)">
+            <li><strong>DCS (Departure Control System):</strong> Sistema de check-in y control de salida de la aerolínea. SITA APP se integra con el DCS.</li>
+            <li><strong>FIDS / BIDS:</strong> Flight/Baggage Information Display System — pantallas del aeropuerto.</li>
+            <li><strong>Slot:</strong> Autorización horaria para operar un vuelo en un aeropuerto congestionado.</li>
+            <li><strong>OTP (On-Time Performance):</strong> Porcentaje de vuelos a tiempo. Los retrasos en check-in por alertas APP afectan el OTP.</li>
+            <li><strong>Turnaround:</strong> Tiempo entre llegada y salida del avión. Eficiencia clave para aerolíneas.</li>
+            <li><strong>Inadmissible passenger:</strong> Pasajero rechazado en frontera. La aerolínea paga el retorno.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header" onclick="toggleAccordion(this)">
+          💰 Por qué las aerolíneas quieren APP: el costo de inadmisibles <span class="arrow">▾</span>
+        </button>
+        <div class="accordion-body">
+          <p style="font-size:14px; margin-bottom:12px">Este argumento de negocio es CLAVE para entender por qué las aerolíneas adoptan SITA APP:</p>
+          <table>
+            <tr><th>Costo</th><th>Valor típico</th></tr>
+            <tr><td>Multa por pasajero inadmisible (USA)</td><td>USD 3,000 – 10,000</td></tr>
+            <tr><td>Costo de retorno del pasajero</td><td>USD 1,500 – 5,000</td></tr>
+            <tr><td>Costo de detención/hospedaje</td><td>USD 500 – 2,000/día</td></tr>
+            <tr><td>Daño reputacional y relación con gobierno</td><td>Incalculable</td></tr>
+            <tr><td><strong>Ahorro documentado SITA APP (un despliegue)</strong></td><td><strong>USD 8.5 millones</strong></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARCO REGULATORIO -->
+<section class="section" id="regulatorio">
+  <div class="section-eyebrow">Regulación & cumplimiento</div>
+  <h2>El marco regulatorio que debes conocer</h2>
+  <p class="section-intro">Los productos de SITA existen porque los gobiernos los exigen. Entender las regulaciones te da autoridad y credibilidad con los clientes.</p>
+
+  <div class="grid-2">
+    <div class="card accent">
+      <div class="tag">Global</div>
+      <h3>ICAO — Organización de Aviación Civil Internacional</h3>
+      <p>Dicta los estándares globales de aviación. El Anexo 9 (Facilitación) establece los requerimientos de API/PNR para países miembro. Todo lo que hace SITA en border debe cumplir con ICAO. También conocida como OACI en español.</p>
+      <p style="margin-top:8px; font-size:13px; color:var(--muted)"><strong>Relevante en tu trabajo:</strong> SITA APP es "ICAO Annex 9 compliant" — esto es un argumento de venta y de cumplimiento.</p>
+    </div>
+    <div class="card gold-accent">
+      <div class="tag gold">USA</div>
+      <h3>CBP — US Customs and Border Protection</h3>
+      <p>La agencia de fronteras más influyente del mundo para rutas hacia USA. Exige transmisión de API antes del vuelo para todas las aerolíneas. Sus estándares son frecuentemente adoptados por otros países. Tiene el programa "Secure Flight" y "iAPI mandate".</p>
+      <p style="margin-top:8px; font-size:13px; color:var(--muted)"><strong>Impacto LAC:</strong> Rutas México, Colombia, Panamá, Caribe hacia USA deben cumplir CBP.</p>
+    </div>
+    <div class="card">
+      <div class="tag teal">Europa</div>
+      <h3>Directiva UE PNR (2016/681)</h3>
+      <p>Obliga a las aerolíneas a transmitir datos PNR para vuelos hacia/desde la UE. El modelo europeo ha influenciado legislación en varios países LAC. Aplica para vuelos como Colombia-Madrid, Brasil-Lisboa, etc.</p>
+    </div>
+    <div class="card danger-accent">
+      <div class="tag" style="background:rgba(217,48,37,0.1); color:var(--danger)">ONU</div>
+      <h3>Resolución 2396 del Consejo de Seguridad ONU</h3>
+      <p>Obliga a todos los países miembro a recopilar y analizar datos de viajeros (API/PNR) para detectar combatientes terroristas extranjeros (Foreign Terrorist Fighters). Esta resolución de 2017 es la que acelera la adopción de sistemas como SITA I&T en LAC.</p>
+    </div>
+  </div>
+
+  <div class="tip" style="margin-top:24px">
+    <strong>💡 Mensaje para clientes LAC:</strong> "No es opcional — la OACI, la ONU y los países de destino exigen estos sistemas. SITA te ayuda a cumplir todos los requerimientos con una sola plataforma integrada."
+  </div>
+</section>
+
+<!-- GLOSARIO -->
+<section class="section" id="glosario">
+  <div class="section-eyebrow">Vocabulario esencial</div>
+  <h2>Glosario bilingüe: términos que debes dominar</h2>
+  <p class="section-intro">En tu rol, vas a hablar con técnicos, con operadores y con ejecutivos. Estos son los términos que no puedes no saber.</p>
+
+  <div class="glossary-grid">
+    <div class="glossary-item">
+      <div class="term">APP / iAPI</div>
+      <div class="term-en">Advanced Passenger Processing / Interactive API</div>
+      <div class="def">Sistema que valida si un pasajero puede abordar antes de que el vuelo salga. La "i" de iAPI es Interactive — porque el gobierno responde en tiempo real.</div>
+      <div class="example">📌 Uso: "El vuelo fue demorado porque el APP marcó a 3 pasajeros para revisión secundaria."</div>
+    </div>
+    <div class="glossary-item">
+      <div class="term">API</div>
+      <div class="term-en">Advanced Passenger Information (≠ Application Programming Interface)</div>
+      <div class="def">En aviación, API = datos del pasaporte del pasajero (nombre, número, fecha). No confundir con API de software. En SITA, el contexto siempre aclara cuál es.</div>
+      <div class="example">📌 Uso: "El gobierno requiere que transmitamos API completo 30 minutos antes del despegue."</div>
+    </div>
+    <div class="glossary-item">
+      <div class="term">PNR</div>
+      <div class="term-en">Passenger Name Record</div>
+      <div class="def">El expediente completo de una reserva: vuelo, asiento, bagaje, contactos, método de pago, historial. Es el "perfil del viajero" para inteligencia fronteriza.</div>
+      <div class="example">📌 Uso: "La directiva EU PNR exige 19 datos específicos del pasajero 48h antes del vuelo."</div>
+    </div>
+    <div class="glossary-item">
+      <div class="term">DCS</div>
+      <div class="term-en">Departure Control System</div>
+      <div class="def">Sistema que la aerolínea usa para gestionar el check-in y abordaje. Es donde se origina la transmisión del API. SITA se integra con el DCS de cada aerolínea.</div>
+      <div class="example">📌 Uso: "La integración APP/DCS toma 2-3 semanas por aerolínea certificada."</div>
+    </div>
+    <div class="glossary-item">
+      <div class="term">eGate / ABC Gate</div>
+      <div class="term-en">Automated Border Control Gate</div>
+      <div class="def">Puerta automática de control migratorio que lee el chip del pasaporte y verifica la cara del pasajero. Permite pasar la frontera en 15 segundos sin oficial humano.</div>
+      <div class="example">📌 Uso: "El aeropuerto de Bogotá instalará 12 eGates SITA en el terminal internacional."</div>
+    </div>
+    <div class="glossary-item">
+      <div class="term">NFC</div>
+      <div class="term-en">Near Field Communication</div>
+      <div class="def">Tecnología de comunicación de corto alcance que permite leer el chip electrónico del pasaporte. El eGate usa NFC para verificar la autenticidad del documento.</div>
+      <div class="example">📌 Uso: "El pasaporte venezolano más viejo no tiene chip NFC, lo que complica el procesamiento biométrico."</div>
+    </div>
+    <div class="glossary-item">
+      <div class="term">ETA</div>
+      <div class="term-en">Electronic Travel Authorization</div>
+      <div class="def">Autorización electrónica para viajar sin visa. Similar al ESTA de USA. El pasajero aplica online y en horas recibe confirmación para abordar. SITA provee el sistema a los gobiernos.</div>
+      <div class="example">📌 Uso: "Costa Rica implementó el ETA de SITA para turistas de USA y Europa."</div>
+    </div>
+    <div class="glossary-item">
+      <div class="term">Watchlist</div>
+      <div class="term-en">Lista de vigilancia / Lista negra</div>
+      <div class="def">Base de datos de personas con restricción de viaje: criminales buscados, terroristas, personas con visa negada. El sistema APP consulta estas listas en cada check-in.</div>
+      <div class="example">📌 Uso: "El hit en watchlist generó automáticamente una alerta de No Board para el pasajero."</div>
+    </div>
+    <div class="glossary-item">
+      <div class="term">Board / No Board</div>
+      <div class="term-en">Autorización de abordaje / Rechazo de abordaje</div>
+      <div class="def">La respuesta binaria del sistema APP. "Board" = puede abordar. "No Board" = no puede. La aerolínea recibe esto en segundos y lo aplica en el check-in.</div>
+      <div class="example">📌 Uso: "El 96% de los viajeros reciben Board automático; el 4% va a revisión manual."</div>
+    </div>
+    <div class="glossary-item">
+      <div class="term">Biometría / Biometrics</div>
+      <div class="term-en">Biometric verification</div>
+      <div class="def">Verificación de identidad usando rasgos físicos únicos: cara, huella dactilar, iris. Los eGates usan reconocimiento facial (facial recognition) para confirmar que el pasajero es quien dice ser.</div>
+      <div class="example">📌 Uso: "La liveness check biométrica evita que alguien use la foto de otra persona."</div>
+    </div>
+    <div class="glossary-item">
+      <div class="term">OACI / ICAO</div>
+      <div class="term-en">Organización de Aviación Civil Internacional / International Civil Aviation Organization</div>
+      <div class="def">Agencia de la ONU que dicta los estándares globales de aviación. Cuando algo es "ICAO compliant", cumple los estándares internacionales obligatorios.</div>
+      <div class="example">📌 Uso: "La implementación debe cumplir ICAO Annex 9 — esto es no negociable."</div>
+    </div>
+    <div class="glossary-item">
+      <div class="term">LAC</div>
+      <div class="term-en">Latin America and Caribbean</div>
+      <div class="def">Tu región de responsabilidad como Product Trainer. Cubre ~33 países desde México hasta Argentina y el Caribe. Cada país tiene su propio marco legal y nivel de madurez tecnológica.</div>
+      <div class="example">📌 Uso: "El roadmap LAC para 2026 incluye 3 nuevos despliegues de APP en Centroamérica."</div>
+    </div>
+    <div class="glossary-item">
+      <div class="term">Risk Profiling</div>
+      <div class="term-en">Perfilamiento de riesgo</div>
+      <div class="def">Proceso de asignar un nivel de riesgo a un pasajero basándose en múltiples datos: historial de viaje, documentos, patrones de compra, comparación con bases de datos. Base del producto I&T.</div>
+      <div class="example">📌 Uso: "El sistema de risk profiling identificó el patrón de viaje sospechoso antes de que el pasajero llegara."</div>
+    </div>
+    <div class="glossary-item">
+      <div class="term">Inadmissible Passenger</div>
+      <div class="term-en">Pasajero inadmisible</div>
+      <div class="def">Persona rechazada en frontera por no cumplir los requisitos de entrada. La aerolínea que lo transportó debe pagar su retorno y multas. Por esto las aerolíneas quieren APP.</div>
+      <div class="example">📌 Uso: "Reducir inadmissibles en un 80% fue el KPI principal del proyecto."</div>
+    </div>
+    <div class="glossary-item">
+      <div class="term">dAPP</div>
+      <div class="term-en">Dynamic Advanced Passenger Processing</div>
+      <div class="def">Módulo de SITA APP que permite al gobierno actualizar sus reglas de entrada en tiempo real sin intervención de SITA. Si cambia una política de visa, el gobierno lo actualiza directamente.</div>
+      <div class="example">📌 Uso: "Durante COVID, el dAPP permitió actualizar las restricciones de salud en menos de una hora."</div>
+    </div>
+    <div class="glossary-item">
+      <div class="term">Throughput</div>
+      <div class="term-en">Capacidad de procesamiento / Flujo de pasajeros</div>
+      <div class="def">Número de pasajeros que un sistema puede procesar por hora. Es el KPI principal de los ABC Gates. Un eGate típico: 600-900 pasajeros/hora vs 200-300 con oficial humano.</div>
+      <div class="example">📌 Uso: "El throughput del terminal aumentó 40% después de instalar los 8 eGates."</div>
+    </div>
+  </div>
+</section>
+
+<!-- FLASH CARDS -->
+<section class="section" id="flashcards">
+  <div class="section-eyebrow">Memorización activa</div>
+  <h2>Flash Cards: términos y conceptos</h2>
+  <p class="section-intro">Haz click en la tarjeta para ver la respuesta. Úsalas para repasar antes del miércoles.</p>
+
+  <div class="flashcard-wrapper">
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="flashcard-front">
+        <div class="fc-label">PREGUNTA</div>
+        <div class="fc-text" id="fcQuestion">¿Cuál es la diferencia entre API y PNR en contexto de border management?</div>
+      </div>
+      <div class="flashcard-back">
+        <div class="fc-label">RESPUESTA</div>
+        <div class="fc-text" id="fcAnswer">API = datos del documento (nombre, pasaporte, nacionalidad). PNR = datos de la reserva (vuelo, asiento, equipaje, pago, historial). API identifica quién eres. PNR dice cómo viajaste, con quién y para qué.</div>
+      </div>
+    </div>
+  </div>
+  <div class="fc-nav">
+    <button class="fc-btn" onclick="prevCard()">← Anterior</button>
+    <span class="fc-counter" id="fcCounter">1 / 10</span>
+    <button class="fc-btn" onclick="nextCard()">Siguiente →</button>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="section" id="quiz">
+  <div class="section-eyebrow">Evaluación</div>
+  <h2>Quiz Challenge: ¿estás listo para el miércoles?</h2>
+  <p class="section-intro">15 preguntas de nivel intermedio-avanzado. Sin trampa. Sin segunda oportunidad en cada pregunta.</p>
+
+  <div class="quiz-container">
+    <div class="quiz-header">
+      <h3>🎯 Quiz Border Management · SITA LAC</h3>
+      <div class="quiz-score" id="quizScore">0 / 0</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-progress"><div class="quiz-progress-fill" id="quizProgressBar" style="width:0%"></div></div>
+      <div class="quiz-q">
+        <span class="q-num" id="qNum">PREGUNTA 1 DE 15</span>
+        <span id="qText"></span>
+      </div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <button class="quiz-next" id="quizNext" onclick="nextQuestion()">Siguiente →</button>
+    </div>
+    <div class="quiz-result" id="quizResult">
+      <div class="big-score" id="finalScore"></div>
+      <p id="finalMsg"></p>
+      <button class="quiz-restart" onclick="restartQuiz()">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- TU ROL COMO TRAINER -->
+<section class="section" id="trainer">
+  <div class="section-eyebrow">Tu posición</div>
+  <h2>Ser Product Trainer Consultant en SITA LAC</h2>
+  <p class="section-intro">No eres sales, no eres soporte técnico. Eres el puente entre la tecnología y los humanos que la usan. Eso requiere un set de habilidades específico.</p>
+
+  <div class="grid-3">
+    <div class="card accent">
+      <div class="tag">Know-how técnico</div>
+      <h3>Dominar los productos</h3>
+      <p>Entender APP, API PNR Gateway, I&T, Travel Authorization y eGates a nivel funcional. No necesitas saber el código, pero sí explicar exactamente qué hace cada módulo y por qué.</p>
+    </div>
+    <div class="card gold-accent">
+      <div class="tag gold">Habilidades de training</div>
+      <h3>Diseñar y facilitar</h3>
+      <p>Crear materiales de capacitación, facilitar sesiones para audiencias técnicas y no técnicas, adaptar el nivel del contenido al público (oficial de migración vs. CTO de aerolínea).</p>
+    </div>
+    <div class="card">
+      <div class="tag teal">Contexto regional</div>
+      <h3>Entender LAC</h3>
+      <p>Cada país en LAC tiene su propia realidad: regulación, idioma, nivel de madurez tecnológica, cultura de trabajo. Tu valor está en personalizar el conocimiento para cada contexto.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:24px">
+    <h3 style="font-size:18px; font-weight:800; color:var(--navy); margin-bottom:16px">🗓️ Los primeros 90 días: qué esperar</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="tl-title">Semanas 1-2: Onboarding e inmersión</div>
+        <div class="tl-sub">Conocer el equipo, acceder a sistemas internos, revisar materiales de training existentes, shadow sessions con trainers senior.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-title">Semanas 3-6: Certificación en productos</div>
+        <div class="tl-sub">Entrenamiento profundo en APP, API PNR Gateway, y Travel Authorization. Probablemente tengas acceso a ambientes de demo/prueba.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-title">Semanas 7-10: Primera entrega de training</div>
+        <div class="tl-sub">Co-facilitar una sesión con un trainer senior. Recibir feedback. Ajustar tu estilo a la audiencia SITA.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-title">Semanas 11-13: Independencia</div>
+        <div class="tl-sub">Facilitar tu primera sesión solo. Comenzar a construir materiales propios para LAC. Conectar con counterparts en la región.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RETOS Y TIPS -->
+<section class="section" id="retos">
+  <div class="section-eyebrow">Preparación avanzada</div>
+  <h2>Preguntas difíciles que te pueden hacer — y cómo responderlas</h2>
+  <p class="section-intro">Estas son preguntas reales que hacen los clientes a los Product Trainers. Practica tus respuestas.</p>
+
+  <div class="challenge-box">
+    <h3>💬 Preguntas de clientes que debes saber responder</h3>
+    <div class="challenge-q">🔴 "¿Por qué debería usar SITA si ya tengo mi propio sistema de migración?"</div>
+    <div class="challenge-q">🔴 "¿Qué pasa si el sistema APP cae? ¿Las aerolíneas no pueden hacer check-in?"</div>
+    <div class="challenge-q">🟡 "¿Cómo maneja SITA la protección de datos personales de los pasajeros bajo GDPR y leyes LAC?"</div>
+    <div class="challenge-q">🟡 "¿Cuánto tiempo toma implementar APP en mi aerolínea?"</div>
+    <div class="challenge-q">🟢 "¿Qué diferencia hay entre el ETA y el eVisa? ¿Cuándo uso uno y cuándo el otro?"</div>
+    <div class="challenge-q">🟢 "¿Los ABC Gates funcionan con pasaportes de todos los países de LAC?"</div>
+    <div class="challenge-q">🔴 "¿Qué pasa con los pasajeros que no tienen pasaporte biométrico?"</div>
+    <div class="challenge-q">🟡 "¿SITA puede integrarse con el sistema de migración que ya usamos (que no es de SITA)?"</div>
+  </div>
+
+  <div class="grid-2" style="margin-top:24px">
+    <div class="card accent">
+      <h3>✅ Cosas que debes poder decir en tu primera semana</h3>
+      <ul style="font-size:14px; color:var(--muted); padding-left:18px; line-height:2">
+        <li>Qué hace cada uno de los 6 productos de border management</li>
+        <li>La diferencia entre API, PNR e iAPI</li>
+        <li>Qué significa Board/No Board y quién lo recibe</li>
+        <li>Por qué SITA tiene el 79% del mercado iAPI global</li>
+        <li>Cuáles son los 3 organismos reguladores más relevantes</li>
+        <li>Qué es un eGate y cómo mejora el throughput</li>
+      </ul>
+    </div>
+    <div class="card gold-accent">
+      <h3>📚 Recursos que debes explorar antes del miércoles</h3>
+      <ul style="font-size:14px; color:var(--muted); padding-left:18px; line-height:2">
+        <li>sita.aero → Solutions → Border Management (toda la sección)</li>
+        <li>Video de SITA APP en YouTube (canal SITAOnline)</li>
+        <li>SITA Border Management Brochure 2024 (en el sitio)</li>
+        <li>ICAO Annex 9 — Facilitación (PDF público)</li>
+        <li>LinkedIn: seguir a SITA y al equipo de borders</li>
+        <li>Glassdoor: leer reseñas de empleados en roles similares</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tip" style="margin-top:24px">
+    <strong>🚀 Tu ventaja competitiva como colombiano en LAC:</strong> Entiendes la región desde adentro. Los clientes en México, Panamá, Perú o República Dominicana van a conectar mejor contigo que con alguien que llegue sin contexto cultural y regional. Eso no es un detalle — es una ventaja real en las conversaciones de training y consultoría.
+  </div>
+
+  <div style="margin-top:32px; background:var(--navy); border-radius:16px; padding:32px; text-align:center">
+    <div style="font-size:24px; font-weight:900; color:#fff; margin-bottom:8px">¡Éxito el miércoles! 🚀</div>
+    <p style="color:#A8B8D8; max-width:520px; margin:0 auto">Llegas preparado. Con este contexto, ya estás por encima del promedio de cualquier nuevo empleado. Confianza, curiosidad y disposición para aprender el resto.</p>
+    <div style="margin-top:20px; font-size:13px; color:#4B5568">Guía creada con CVale · Versión 1.0 · Junio 2026</div>
+  </div>
+</section>
+
+</div><!-- /main -->
+
+<script>
+// ── ACCORDION ──
+function toggleAccordion(btn) {
+  const body = btn.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.accordion-body.open').forEach(b => {
+    b.classList.remove('open');
+    b.previousElementSibling.classList.remove('open');
+  });
+  if (!isOpen) {
+    body.classList.add('open');
+    btn.classList.add('open');
+  }
+}
+
+// ── PROGRESS ──
+function updateProgress() {
+  const sections = document.querySelectorAll('section[id]');
+  const scrolled = window.scrollY + window.innerHeight * 0.3;
+  let active = null;
+  sections.forEach(s => { if (s.offsetTop <= scrolled) active = s.id; });
+  document.querySelectorAll('.sidebar nav a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + active);
+  });
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = Math.round((window.scrollY / total) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = pct + '% completado';
+}
+window.addEventListener('scroll', updateProgress);
+updateProgress();
+
+// ── FLASH CARDS ──
+const cards = [
+  { q: "¿Cuál es la diferencia entre API y PNR en contexto de border management?", a: "API = datos del documento (nombre, pasaporte, nacionalidad). PNR = datos de la reserva (vuelo, asiento, equipaje, pago, historial). API identifica QUIÉN eres. PNR dice CÓMO viajaste, con quién y para qué." },
+  { q: "¿Qué significa 'exportar la frontera' (exporting the border)?", a: "Significa que el control fronterizo ocurre antes de que el pasajero llegue al destino. Con SITA APP, el país ya sabe quién va a llegar desde el momento del check-in, no al aterrizar." },
+  { q: "¿Cuánto tiempo tarda el sistema APP en responder Board o No Board?", a: "Menos de 3 segundos. En ese tiempo consulta watchlists, visas, documentos y reglas de entrada del país destino." },
+  { q: "¿Qué porcentaje del mercado global de iAPI implementaciones tiene SITA?", a: "79% — SITA ha implementado casi 8 de cada 10 sistemas iAPI en el mundo." },
+  { q: "¿Qué es un eGate y cuál es su ventaja sobre un oficial humano en throughput?", a: "Un eGate (Automated Border Control Gate) lee el chip NFC del pasaporte y verifica biometría facial. Throughput: 600-900 pasajeros/hora vs 200-300 de un oficial humano." },
+  { q: "¿Qué organismo de la ONU obliga a los países a recopilar datos PNR para detectar terroristas?", a: "El Consejo de Seguridad de la ONU a través de la Resolución 2396 (2017). Obliga a todos los países miembro a implementar sistemas de análisis de PNR para detectar Foreign Terrorist Fighters." },
+  { q: "¿Cuál es la diferencia entre eVisa y ETA?", a: "eVisa: para viajeros que SÍ necesitan visa — reemplaza el proceso en embajada. ETA (Electronic Travel Authorization): para viajeros EXENTOS de visa — verifica que cumplen requisitos antes de viajar." },
+  { q: "¿Qué pasa si una aerolínea transporta un pasajero inadmisible a USA?", a: "La aerolínea paga multas de USD 3,000-10,000 por pasajero, más el costo del retorno (USD 1,500-5,000) y la detención. SITA APP documentó ahorros de hasta USD 8.5 millones en un despliegue." },
+  { q: "¿Qué es el dAPP y por qué es valioso para los gobiernos?", a: "Dynamic APP: permite al gobierno actualizar sus reglas de entrada en tiempo real sin intervención de SITA. Durante COVID, esto fue crítico para actualizar restricciones de salud en horas." },
+  { q: "¿Cuál es la relación entre ICAO Annex 9 y los productos de border management de SITA?", a: "ICAO Annex 9 (Facilitación) establece los estándares globales de transmisión API/PNR. Los productos SITA están certificados como 'ICAO Annex 9 compliant', lo que es mandatorio para operar en muchos países." },
+];
+
+let currentCard = 0;
+let isFlipped = false;
+
+function updateCard() {
+  document.getElementById('fcQuestion').textContent = cards[currentCard].q;
+  document.getElementById('fcAnswer').textContent = cards[currentCard].a;
+  document.getElementById('fcCounter').textContent = (currentCard + 1) + ' / ' + cards.length;
+  isFlipped = false;
+  document.getElementById('flashcard').classList.remove('flipped');
+}
+
+function flipCard() {
+  isFlipped = !isFlipped;
+  document.getElementById('flashcard').classList.toggle('flipped', isFlipped);
+}
+
+function nextCard() {
+  currentCard = (currentCard + 1) % cards.length;
+  updateCard();
+}
+
+function prevCard() {
+  currentCard = (currentCard - 1 + cards.length) % cards.length;
+  updateCard();
+}
+
+updateCard();
+
+// ── QUIZ ──
+const quizData = [
+  { q: "¿Qué significa la 'i' en iAPI?", opts: ["Internet", "Interactive", "Integrated", "Intelligence"], correct: 1, exp: "iAPI = Interactive API. La 'i' es por Interactive porque el gobierno responde en tiempo real con Board/No Board, a diferencia del API tradicional que solo transmite datos." },
+  { q: "¿Cuántos mensajes APP procesa SITA anualmente para gobiernos?", opts: ["80 millones", "800 millones", "8 billones", "8 millones"], correct: 1, exp: "SITA procesa 800 millones de mensajes APP anualmente — un volumen que refleja su posición dominante con 79% del mercado global." },
+  { q: "Un pasajero compró su boleto hace 2 semanas. Al hacer check-in, ¿qué sistema de SITA decide si puede abordar?", opts: ["Travel Authorization", "API PNR Gateway", "APP (Advanced Passenger Processing)", "Intelligence and Targeting"], correct: 2, exp: "SITA APP (iAPI) es el que genera el Board/No Board en tiempo real durante el check-in, consultando las bases del gobierno destino en menos de 3 segundos." },
+  { q: "¿Cuál es el argumento financiero más poderoso para que una aerolínea adopte SITA APP?", opts: ["Reducir costos de IT", "Evitar multas y costos por pasajeros inadmisibles", "Aumentar el número de vuelos", "Mejorar el WiFi a bordo"], correct: 1, exp: "Las aerolíneas pueden pagar hasta USD 10,000 en multas + costo de retorno por cada pasajero inadmisible. SITA APP documentó ahorros de hasta USD 8.5M en un despliegue." },
+  { q: "¿Qué tipo de datos contiene el PNR que NO está en el API?", opts: ["Nombre del pasajero", "Número de pasaporte", "Método de pago y asiento reservado", "Fecha de nacimiento"], correct: 2, exp: "El API solo tiene datos del documento (nombre, pasaporte, nacionalidad). El PNR incluye método de pago, número de asiento, historial de vuelos, agencia, contacto — datos de comportamiento." },
+  { q: "¿Qué resolución de la ONU obligó a los países a implementar análisis de PNR para terroristas?", opts: ["Resolución 1267", "Resolución 2396", "ICAO Annex 9", "Directiva EU 2016/681"], correct: 1, exp: "La Resolución 2396 del Consejo de Seguridad (2017) obliga a todos los países a recopilar y analizar datos de viajeros para detectar Foreign Terrorist Fighters (FTF)." },
+  { q: "¿Cuál es la diferencia clave entre SITA APP y SITA Intelligence & Targeting?", opts: ["APP es para aeropuertos, I&T para aerolíneas", "APP da respuesta en tiempo real en check-in; I&T analiza patrones históricos y comportamiento complejo", "APP es más caro", "No hay diferencia, son el mismo producto"], correct: 1, exp: "APP = decisión binaria en tiempo real (Board/No Board). I&T = análisis profundo de patrones, comportamiento y correlación de múltiples fuentes a lo largo de toda la jornada del viajero." },
+  { q: "¿Qué tecnología usa un eGate para leer el chip del pasaporte electrónico?", opts: ["Bluetooth", "NFC (Near Field Communication)", "RFID de largo alcance", "QR Code"], correct: 1, exp: "Los eGates usan NFC (Near Field Communication) para leer el chip biométrico del pasaporte en distancia corta. El chip contiene la foto y datos del titular encriptados." },
+  { q: "Una aerolínea quiere cumplir los requerimientos de CBP para rutas a USA. ¿Cuál producto SITA es el más relevante?", opts: ["SITA eVisa", "SITA APP + API PNR Gateway", "SITA ABC Gates", "Border Advisory Services"], correct: 1, exp: "CBP (US Customs and Border Protection) exige transmisión de API/iAPI antes del vuelo. El producto central es SITA APP con el API PNR Gateway como canal de transmisión." },
+  { q: "¿Qué significa 'throughput' en el contexto de los eGates?", opts: ["El peso máximo del pasajero", "El número de pasajeros procesados por hora", "El tiempo de vuelo", "La velocidad de la red"], correct: 1, exp: "Throughput = capacidad de procesamiento de pasajeros por hora. Un eGate procesa 600-900 pasajeros/hora vs 200-300 de un oficial humano. Ese 3x-4x de mejora es el argumento de eficiencia." },
+  { q: "Un gobierno de LAC quiere modernizar toda su infraestructura fronteriza desde cero. ¿Con qué producto SITA debería empezar?", opts: ["Instalar eGates inmediatamente", "Contratar Border Transformation & Advisory Services", "Implementar solo el eVisa", "Comprar el APP Gateway directamente"], correct: 1, exp: "Border Advisory Services primero — diagnostica la situación actual, define la estrategia y diseña el roadmap. Sin ese paso, cualquier implementación tecnológica puede fracasar por falta de alineación." },
+  { q: "¿Cuál es el modelo de propiedad (ownership) de SITA?", opts: ["Empresa pública de la ONU", "Empresa privada cotizada en bolsa", "Cooperativa cuyos dueños son las aerolíneas y aeropuertos", "Filial de una empresa de tecnología americana"], correct: 2, exp: "SITA es una cooperativa: sus dueños son las mismas aerolíneas y aeropuertos que usa sus servicios. Esto le da un rol único y neutral en la industria." },
+  { q: "Si un pasajero venezolano tiene un pasaporte sin chip electrónico, ¿cuál es la implicación para los eGates?", opts: ["Puede usar el eGate normalmente", "No puede usar el eGate — necesita un oficial humano", "Solo puede usarlo si viaja a países MERCOSUR", "El eGate lee igualmente el pasaporte por código de barras"], correct: 1, exp: "Los eGates requieren NFC para leer el chip biométrico. Sin chip, el pasajero debe ir a un oficial humano. Este es un reto real en LAC donde muchos pasaportes más viejos no son biométricos." },
+  { q: "¿Qué porcentaje de las ETAs (Electronic Travel Authorization) emite SITA de forma automática (sin revisión humana)?", opts: ["50%", "75%", "90%", "96%"], correct: 3, exp: "SITA Travel Authorization emite el 96% de las autorizaciones automáticamente, reservando la revisión manual solo para casos de excepción. El 99% se emite en menos de 12 horas." },
+  { q: "Como Product Trainer LAC, un oficial de migración te dice: 'Nunca voy a confiar en una máquina para controlar quién entra al país.' ¿Cuál es la mejor respuesta?", opts: ["'Los eGates son más confiables que los humanos'", "'El sistema solo automatiza los casos de bajo riesgo; usted se enfoca en los casos complejos donde su juicio humano es irremplazable'", "'Eso es un problema suyo, no mío'", "'El gobierno lo obliga a usar el sistema'"], correct: 1, exp: "La respuesta correcta reconoce la preocupación legítima y reencuadra: el sistema no reemplaza al oficial — lo empodera para enfocarse en los casos de alto riesgo donde el juicio humano importa." },
+];
+
+let currentQ = 0;
+let score = 0;
+let answered = false;
+
+function renderQuestion() {
+  const q = quizData[currentQ];
+  document.getElementById('qNum').textContent = 'PREGUNTA ' + (currentQ + 1) + ' DE ' + quizData.length;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('quizProgressBar').style.width = ((currentQ / quizData.length) * 100) + '%';
+  document.getElementById('quizScore').textContent = score + ' / ' + currentQ;
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('quizNext').className = 'quiz-next';
+  answered = false;
+
+  const opts = document.getElementById('quizOptions');
+  opts.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = o;
+    btn.onclick = () => selectOption(i);
+    opts.appendChild(btn);
+  });
+}
+
+function selectOption(idx) {
+  if (answered) return;
+  answered = true;
+  const q = quizData[currentQ];
+  const btns = document.querySelectorAll('.quiz-option');
+  btns.forEach(b => b.disabled = true);
+  const fb = document.getElementById('quizFeedback');
+  if (idx === q.correct) {
+    btns[idx].classList.add('correct');
+    score++;
+    fb.textContent = '✅ Correcto! ' + q.exp;
+    fb.className = 'quiz-feedback show ok';
+  } else {
+    btns[idx].classList.add('wrong');
+    btns[q.correct].classList.add('correct');
+    fb.textContent = '❌ Incorrecto. ' + q.exp;
+    fb.className = 'quiz-feedback show fail';
+  }
+  document.getElementById('quizNext').className = 'quiz-next show';
+  document.getElementById('quizScore').textContent = score + ' / ' + (currentQ + 1);
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= quizData.length) {
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResult() {
+  document.getElementById('quizBody').style.display = 'none';
+  const result = document.getElementById('quizResult');
+  result.className = 'quiz-result show';
+  const pct = Math.round((score / quizData.length) * 100);
+  document.getElementById('finalScore').textContent = score + '/' + quizData.length + ' · ' + pct + '%';
+  let msg = '';
+  if (pct >= 90) msg = '🏆 Excepcional. Estás listo para el lunes, no el miércoles.';
+  else if (pct >= 75) msg = '✅ Muy bien. Tienes una base sólida. Repasa los que fallaste.';
+  else if (pct >= 60) msg = '📚 Bien encaminado. Dedica 30 min más a los conceptos técnicos.';
+  else msg = '🔄 Necesitas más práctica. Revisa el glosario y los productos otra vez.';
+  document.getElementById('finalMsg').textContent = msg;
+}
+
+function restartQuiz() {
+  currentQ = 0; score = 0; answered = false;
+  document.getElementById('quizBody').style.display = 'block';
+  document.getElementById('quizResult').className = 'quiz-result';
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
